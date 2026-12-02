@@ -69,7 +69,7 @@ create|insert|grant|begin transaction
 alter|update|revoke|commit
 drop|delete|无|rollback
 
-### 管理数据库
+### 3.管理数据库
 
 sql创建数据库命令为 `CREATE DATABASE ==database_name==`(数据库名称)
 mysql数据库的参数设置中，比较重要的设置两个就是`character set`和`collect`，分别是字符集和字符排序规则
@@ -97,7 +97,7 @@ COLLATE utf8mb4_general_ci;
 
 删除数据库 books_manager : `DROP DATABASE books_manager;`
 
-### 管理数据表
+### 4.管理数据表
 
 创建==数据表==命令 : `CREATE TABLE table_name`(数据表名称)
 数据类型 包含 **数值类型**,**字符串类型**，**日期与时间类型**以及**JSON类型**。
@@ -150,7 +150,7 @@ ALTER TABLE book CHANGE change_before
 change_after DATETIME;
 ```
 
-### 查询语句
+### 5.查询语句
 
 查询数据的关键字 : `SELECT`  (==`AS`，定义别名，可省略==)
 基本查询是指，==只包含`SELECT`和`FROM`的关键字==
@@ -197,6 +197,8 @@ SELECT COUNT(DISTINCT read_id) AS 借阅读者总人数
 FROM borrow;
 ```
 
+### 6.连接查询
+
 查询不同实体的关联数据，可借助JOIN关键字连接多个数据表进行查询
 
 FROM 子句中的子查询会生成一张临时表，作为父查询的数据来源
@@ -205,7 +207,7 @@ ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子�
 
 合并查询的关键字 : `UNIQUE`
 
-## 索引
+### 7.索引/视图
 
 索引是数据库中用于加速数据检索并优化查询性能的一种数据库对象
 其创建方式为 ： `CREATE [UNIQUE | FULLTEXT] INDEX index_name`
@@ -259,6 +261,8 @@ SELECT *
 FROM book
 WHERE publish = '江苏大学';
 ```
+
+### 8.触发器/函数/存储过程
 
 数值函数
 `ABS(x)`,绝对值 ，`MOD(x,y),取模，返回值为x%y ，CEIL(x)，向上取整 ,FLOOR(x) ，向下取整
