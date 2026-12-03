@@ -14,17 +14,19 @@ A personal knowledge base polished with AI. No dry textbook jargon—just lifesa
 
 | 文件 / File | 主题 / Topic | 亮点速览 / Highlights |
 | :--- | :--- | :--- |
-| **`learn_notes_polished.md`** | **开发工具全家桶**<br>*Dev Tools Survival Guide* | **Markdown** 排版指南、**Vim** 模式与文本对象操作、**Git** 四大区域（超市买菜类比）与 SSH 443 端口防踩坑配置、**VS Code** 简介。 |
-| **`mysql_course_significant_point.md`** | **MySQL 课程核心重点**<br>*MySQL Course Essentials* | 数据库设计三范式与 E-R 图、DDL/DML/DCL 语句速查、索引/视图/触发器/存储过程，附带完整实战 SQL 题解。 |
+| **`learn_notes_polished.md`** | **开发工具全家桶** / *Dev Tools Survival Guide* | **Markdown** 排版指南、**Vim** 模式与文本对象操作、**Git** 四大区域（超市买菜类比）与 SSH 443 端口防踩坑配置、**VS Code** 简介。 |
+| **`mysql_course_significant_point.md`** | **MySQL 课程核心重点** / *MySQL Course Essentials* | 数据库设计三范式与 E-R 图、DDL/DML/DCL 语句速查、索引/视图/触发器/存储过程，附带完整实战 SQL 题解。 |
 
 ---
 
 ## ⚡ 快速食用 / Quick Start
 
 1. **克隆本仓库 / Clone this repo:**
+
    ```bash
    git clone git@github.com:Richard-lwj/Notes.git
    ```
+
 2. **食用提示 / Tips:**
    - 所有命令示例中的 `<尖括号占位符>` 在实际使用时请替换为你的真实信息。
    - *Replace `<angle-bracket placeholders>` in command examples with your actual info.*

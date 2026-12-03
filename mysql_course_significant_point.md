@@ -30,7 +30,7 @@
 层次模型|网状模型|关系模型
 ---|---|---
 
->>概念模型必须转换成逻辑模型，才能存储在数据库管理系统中
+>> 概念模型必须转换成逻辑模型，才能存储在数据库管理系统中
 
 E-R图中
 
@@ -39,18 +39,18 @@ E-R图中
 实体|属性|联系
 
 将E-R图转换为关系模型实际就是**将实体及实体之间的联系转换为关系模式**
->1:1,可转换成独立关系模式，也可与其中一端实体对应关系模式合并
->1:n,可转换成独立关系模式，也可与n端实体对应关系模式合并·
->n:n,转换成独立关系模式
+> 1:1,可转换成独立关系模式，也可与其中一端实体对应关系模式合并
+> 1:n,可转换成独立关系模式，也可与n端实体对应关系模式合并·
+> n:n,转换成独立关系模式
 
 第一范式:
->==数据库表==的每列都是不可分割的基本数据项，一个单元格里只能有一个值
+> ==数据库表==的每列都是不可分割的基本数据项，一个单元格里只能有一个值
 
 函数依赖=>通过一个或一组属性唯一确定另一个属性
 函数依赖分为:
->完全函数依赖
->部分函数依赖
->传递函数依赖
+> 完全函数依赖
+> 部分函数依赖
+> 传递函数依赖
 
 ## 2.mySQL基础
 
@@ -64,14 +64,14 @@ E-R图中
 SQL语句分类:
 
 数据定义语句|数据操作语句|数据控制语句|事物处理语句
----|---|---|---
+:---:|:---:|:---:|:---:
 create|insert|grant|begin transaction
 alter|update|revoke|commit
 drop|delete|无|rollback
 
 ### 3.管理数据库
 
-sql创建数据库命令为 `CREATE DATABASE ==database_name==`(数据库名称)
+sql创建数据库命令为 `CREATE DATABASE database_name`(数据库名称)
 mysql数据库的参数设置中，比较重要的设置两个就是`character set`和`collect`，分别是字符集和字符排序规则
 
 字符集常用的有`utf8mb4`，`utf8mb3`,`latin1`，
@@ -79,10 +79,10 @@ mysql数据库的参数设置中，比较重要的设置两个就是`character s
 Collation：排序规则的名称，一般以其所属字符集开始，后接"_ai"(不区分重音),"_as"(区分重音),"_ci"(不区分大小写),"_cs"(区分大小写)
 
 查看所有数据库：`SHOW DATABASES`
-查看数据库定义语句：`SHOW CREATE DATABASE ==database_name==`(想查看的数据库名称)
-选择数据库：`USE ==database_name==`
-修改数据库：`ALTER DATABASE ==database_name==`
-删除数据库：`DROP DATABASE ==database_name==`
+查看数据库定义语句：`SHOW CREATE DATABASE database_name`(想查看的数据库名称)
+选择数据库：`USE database_name`
+修改数据库：`ALTER DATABASE database_name`
+删除数据库：`DROP DATABASE database_name`
 
 实践题一
 创建数据库 books_manager ：`CREATE DATABASE books_manager;`
@@ -107,11 +107,13 @@ COLLATE utf8mb4_general_ci;
 日期和时间类型 : YEAR 年份，DATE 日期，TIME 时间，==DATETIME 日期时间，同时存储日期和时间==
 
 数据的完整性约束
-主键约束 : 每个数据表只能有一个主键，并且主键值不能为空 ，`col_name data_type PRIMARY KEY`(其中col_name是数据字段)
-自增约束 : 设置语法格式为`col_name data_type AUTO_INCREMENT`，自增约束一般只能给数据表一个字段，并且是主键才可
+主键约束 : 每个数据表只能有一个主键，并且主键值不能为空 ，`col_name data_type PRIMARY KEY`
+(其中col_name是数据字段)
+自增约束 : 设置语法格式为`col_name data_type AUTO_INCREMENT`，
+自增约束一般只能给数据表一个字段，并且是主键才可
 唯一约束 ：设置唯一约束关键字是`UNIQUE`，设置了唯一约束的字段值可以为NULL
-
-查看数据表 : `DESCRIBE table_name；`(table_name为数据表名)
+`col_name data_type UNIQUE`
+查看数据表 : `DESCRIBE table_name；`(table_name为数据表名，可简写为`DESC table_name`)
 查看数据表定义 : `SHOW CREATE table_name；`
 重命名数据表名 :
 
@@ -120,8 +122,16 @@ ALETER TABLE old_table_name
 REMAME new_table_name
 ```
 
-修改数据表字段类型的关键字为 `MODIFY`，修改数据表字段名的关键字为 `CHANGE`，
-删除数据表字段的关键字 `DROP`，为数据表添加约束的关键字为 `ADD`，
+修改数据表字段类型的关键字为 `MODIFY`，
+
+```mysql
+ALTER TABLE table_name
+MODIFY col_name data_type [constraints] [COMMENT note];
+```
+
+修改数据表字段名的关键字为 `CHANGE`，
+删除数据表字段的关键字 `DROP`，
+为数据表添加约束的关键字为 `ADD`，
 
 实践题二
 修改数据表操作 (ALTER TABLE)
@@ -153,22 +163,42 @@ change_after DATETIME;
 ### 5.查询语句
 
 查询数据的关键字 : `SELECT`  (==`AS`，定义别名，可省略==)
+
+```mysql
+SELECT [ALL | DISTINCT] * | col_name [[AS] new_col_name][,…]
+FROM table_name
+[WHERE condition]
+[GROUP BY col_name1[,…] [HAVING condition]]
+[ORDER BY col_name2 [ASC | DESC][,…]]
+[LIMIT [offset, ] row_count];
+```
+
 基本查询是指，==只包含`SELECT`和`FROM`的关键字==
 条件查询是指，==包含`WHERE`子句的查询==
+其中，`ORDER BY`用来排序，`GROUP BY`用于**按某字段分组**(==用了后==加筛选条件时，不再使用`WHERE`,而是使用`HAVING`)
 查询条件常用运算符
 
+sql常用查询条件运算符(condition)
+
 比较|逻辑|范围|集合|字符匹配|空值判断
-`>`等|`AND`|`[not]BETWEEN...AND`|`[not]IN`|`[NOT]LIKE`|`IS[NOT]NULL`
+---|---|---|---|---|---
+`>/>=`等|`AND/&&`等|`[not]BETWEEN...AND`|`[not]IN`|`[NOT]LIKE`|`IS[NOT]NULL`
 
 匹配查询是指==使用字符匹配运算符的查询==
+
+```mysql
+SELECT * | col_list FROM table_name
+WHERE col_name [NOT] LIKE value;
+```
+
 其中，value是用于匹配的字符串，通常包含通配符`%`和`_`，`%`表示匹配0个，1个或多个字符，`_`表示匹配单个字符，
 通配符可以放在字符前，也可以放在字符后，当不使用通配符时，`LIKE`相当于`=`，
-`IS[NOT]NULL`里的`IS`不能用`=`或者`LIKE`替代,因为`NULL`不能用于比较和匹配
+`IS[NOT]NULL`是空置匹配，其里面的`IS`不能用`=`或者`LIKE`替代,因为`NULL`不能用于比较和匹配
 `ORDER BY`子句里的参数`ASC`表示字段按升序排列，`DESC`表示字段降序排列，默认升序
 
 消除重复结果 : `DISTINCT` ，限制查询结果数量 : `LIMIT`
 
-聚合查询常见函数：
+聚合查询常见函数(常搭配`GROUP BY`使用)：
 `COUNT()`统计符合个数,`COUNT(*)`统计总个数,`SUM()`统计总和,`AVG()`算均值,`MAX()`求最大,`MIN()`求最小,
 
 实践题三
@@ -179,7 +209,8 @@ change_after DATETIME;
 
 ```mysql 操作三
 SELECT book_name,price,num FROM book
-WHERE price >= 40 AND num < 20 ORDER BY price DESC;
+WHERE price >= 40 AND num < 20 
+ORDER BY price DESC;
 ```
 
 ```mysql
@@ -203,7 +234,7 @@ FROM borrow;
 
 FROM 子句中的子查询会生成一张临时表，作为父查询的数据来源
 WHERE 子句当中的子查询通常返回单个值或者单列数据
-ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子查询返回的每一个值进行比较，只要存在一个比较结果为True，则整个表达式的值为TRUE，并返回父查询的结果；
+ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子查询返回的每一个值进行比较，只要存在一个比较结果为True，则整个表达式的值为TRUE，并返回父查询的结果；与之相似的是`ALL`，其是所有比较为True时，才输出TRUE.
 
 合并查询的关键字 : `UNIQUE`
 
@@ -216,7 +247,7 @@ ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子�
 索引的优缺点
 
 优点|缺点
----|---
+:---:|:---:
 可以快速查询|额外时间需求
 加速表间连接|额外空间占用
 提高执行效率|降低维护效率
@@ -224,9 +255,9 @@ ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子�
 
 索引分类
 
-单列索引|组合索引|普通索引
----|---|---
-唯一索引|主键索引|全文索引
+单列索引|普通索引|唯一索引
+:---:|:---:|:---:
+组合索引|主键索引|全文索引
 
 视图概念
 视图是从一张或多张数据表(或视图)中导出的虚拟表
@@ -235,7 +266,7 @@ ANY 和 SOME 为同义词，系统会使用比较运算符将字段值，与子�
 ---|---|---
 
 创建视图的命令 : `CREATE VIEW view_name;`
-视图是虚拟表，不包含真是主键，也没有完整性约束
+视图是虚拟表，不包含真实主键，也没有完整性约束
 修改视图的命令 : `CREATE OR REPLACE VIEW view_name;`
 删除视图的命令 : `DROP VIEW view_name;`
 
@@ -271,9 +302,9 @@ WHERE publish = '江苏大学';
 
 存储函数
 存储函数与存储过程，区别如下:
->存储函数必须包含`RETURN`语句，存储过程通常不包含`RETURN`语句
->存储函数没有输出参数，存储过程可以有输出参数
->存储函数可以使用`SELECT`直接调用，存储过程需要使用`CALL`调用
+> 存储函数必须包含`RETURN`语句，存储过程通常不包含`RETURN`语句
+> 存储函数没有输出参数，存储过程可以有输出参数
+> 存储函数可以使用`SELECT`直接调用，存储过程需要使用`CALL`调用
 
 创建存储过程 :
 
